@@ -1,0 +1,30 @@
+# コンテナの起動設定。PC 側から見えるのはこのリポジトリのフォルダだけです。
+# ホームディレクトリ、~/.ssh、~/.aws、Docker ソケットはマウントしないでください。
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    user: node
+    working_dir: /workspace
+    environment:
+      DISABLE_AUTOUPDATER: "1"
+    volumes:
+      # このリポジトリのフォルダだけを /workspace として共有する
+      - ..:/workspace
+      # コンテナの設定はコンテナの中から書き換えられないようにする（次の起動で抜け道になるため）
+      - ../.devcontainer:/workspace/.devcontainer:ro
+      # コンテナ専用のホーム。Claude と gh のログイン情報はここに保存され、PC 側とは分かれる
+      - home:/home/node
+    read_only: true
+    tmpfs:
+      - /tmp:exec,mode=1777
+      - /run
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 512
+
+volumes:
+  home:

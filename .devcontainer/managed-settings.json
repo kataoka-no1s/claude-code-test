@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "defaultMode": "default",
+    "disableBypassPermissionsMode": "disable",
+    "disableAutoMode": "disable",
+    "blockReadsOutsideWorkingDirectories": true,
+    "deny": [
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.config/gh/**)",
+      "Read(~/.claude/.credentials.json)",
+      "Edit(//workspace/.devcontainer/**)",
+      "Edit(//workspace/.claude/settings.json)",
+      "Edit(//workspace/.claude/hooks/**)",
+      "Edit(//workspace/.git/**)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "filesystem": {
+      "denyRead": [
+        "~/.ssh",
+        "~/.aws",
+        "~/.claude/.credentials.json"
+      ],
+      "denyWrite": [
+        "/workspace/.devcontainer",
+        "/workspace/.claude/settings.json",
+        "/workspace/.claude/hooks",
+        "/workspace/.git/hooks"
+      ]
+    },
+    "network": {
+      "allowedDomains": [
+        "github.com",
+        "*.github.com",
+        "*.githubusercontent.com",
+        "registry.npmjs.org",
+        "pypi.org",
+        "files.pythonhosted.org",
+        "packagist.org",
+        "*.packagist.org"
+      ]
+    }
+  }
+}

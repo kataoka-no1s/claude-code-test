@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+id_ecdsa*
+secrets/
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
+*.before-kit*
